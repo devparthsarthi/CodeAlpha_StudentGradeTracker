@@ -1,71 +1,216 @@
 # Student Grade Tracker
 
-A basic Java console application for managing student records and subject-wise grades using MySQL and JDBC. Built as a CodeAlpha Java Programming internship task.
+A Java-based console application for managing student records, tracking subject-wise academic performance, and generating grade reports. The application uses MySQL for persistent data storage and JDBC for database connectivity.
+
+Developed as part of the **CodeAlpha Java Programming Internship**.
+
+---
+
+## Overview
+
+Student Grade Tracker simplifies the process of maintaining student academic records. It allows users to register students, manage their subject-wise marks, calculate academic performance, and generate individual student reports through an interactive command-line interface.
+
+The application follows a modular architecture using Java Object-Oriented Programming principles and connects to a MySQL database using JDBC.
 
 ## Features
 
-- Add, view, search, update and delete student records
-- Add or update marks for a student's subject
-- View subject-wise grades
-- Generate a student report
-- Calculate average, highest and lowest marks
-- Assign a letter grade based on the average
-- Store data persistently in MySQL
-- Validate user input and use prepared statements
+### Student Management
+- Register new students.
+- View all registered students.
+- Search students by ID or name.
+- Update student information.
+- Delete student records.
 
-## Technology
+### Grade Management
+- Add subject-wise marks.
+- Update existing subject grades.
+- View individual student grades.
+- Validate marks between 0 and 100.
+- Maintain unique subject entries for each student.
 
-- Java 17+
-- Maven
-- MySQL 8+
-- JDBC (MySQL Connector/J)
+### Academic Performance Analysis
+- Calculate average marks.
+- Identify highest marks.
+- Identify lowest marks.
+- Automatically assign letter grades.
+- Generate individual academic performance reports.
 
-## Project structure
+### Database Management
+- Persistent storage using MySQL.
+- JDBC-based database connectivity.
+- Relational database structure.
+- Foreign key constraints.
+- Prepared statements for database operations.
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 17+ | Core application development |
+| MySQL | Relational database |
+| JDBC | Database connectivity |
+| Maven | Dependency management and build automation |
+| SQL | Database creation and queries |
+| VS Code | Development environment |
+
+---
+
+## Project Structure
 
 ```text
 StudentGradeTracker/
-├── src/main/java/com/codealpha/tracker/
-│   ├── Main.java
-│   ├── database/DBConnection.java
-│   ├── dao/StudentDAO.java
-│   ├── dao/GradeDAO.java
-│   ├── model/Student.java
-│   ├── model/Grade.java
-│   ├── service/GradeService.java
-│   └── util/InputUtil.java
-├── sql/schema.sql
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/
+│               └── codealpha/
+│                   └── tracker/
+│                       │
+│                       ├── Main.java
+│                       │
+│                       ├── model/
+│                       │   ├── Student.java
+│                       │   └── Grade.java
+│                       │
+│                       ├── dao/
+│                       │   ├── StudentDAO.java
+│                       │   └── GradeDAO.java
+│                       │
+│                       ├── database/
+│                       │   └── DBConnection.java
+│                       │
+│                       ├── service/
+│                       │   └── GradeService.java
+│                       │
+│                       └── util/
+│                           └── InputUtil.java
+│
+├── sql/
+│   └── schema.sql
+│
 ├── pom.xml
+├── .gitignore
 └── README.md
 ```
 
-## Prerequisites
+---
 
-Install:
-1. JDK 17 or later
-2. MySQL Server
-3. Apache Maven
+## Application Architecture
 
-MySQL Workbench is optional but useful for running and inspecting SQL.
+The project follows a layered structure to separate application responsibilities.
 
-## Database setup
+| Layer | Responsibility |
+|---|---|
+| Main | Console interface and application flow |
+| Model | Student and Grade data representation |
+| DAO | Database operations |
+| Database | MySQL connection management |
+| Service | Academic calculations and grade assignment |
+| Utility | User input and validation |
 
-1. Start your MySQL server.
-2. Open MySQL Workbench or a MySQL terminal.
-3. Run the contents of `sql/schema.sql`.
+### Database Design
 
-This creates the `student_grade_tracker` database and its `students` and `grades` tables.
+The application uses two relational tables.
 
-## Configure database credentials
+**1. Students**
 
-The application reads these environment variables:
+| Column | Description |
+|---|---|
+| student_id | Primary key, auto-increment |
+| name | Student name |
+| email | Student email |
+| course | Enrolled course |
 
-- `SGT_DB_URL` (optional; default: `jdbc:mysql://localhost:3306/student_grade_tracker`)
-- `SGT_DB_USER` (optional; default: `root`)
-- `SGT_DB_PASSWORD` (recommended; no default password)
+**2. Grades**
 
-### Windows PowerShell
+| Column | Description |
+|---|---|
+| grade_id | Primary key, auto-increment |
+| student_id | Foreign key referencing Students |
+| subject | Subject name |
+| marks | Marks obtained |
 
-Set these values in the terminal before running:
+Each student can have multiple subject-grade records.
+
+Deleting a student automatically deletes their associated grades through the foreign key's `ON DELETE CASCADE` constraint.
+
+---
+
+## Grade Calculation System
+
+The application calculates academic performance using the marks recorded for each student.
+
+**Average Marks**
+
+```text
+Average = Sum of Subject Marks / Number of Subjects
+```
+
+**Highest Marks:** Maximum marks obtained across recorded subjects.
+
+**Lowest Marks:** Minimum marks obtained across recorded subjects.
+
+### Grading Scale
+
+| Average Marks | Grade |
+|---|---|
+| 90–100 | A+ |
+| 80–89.99 | A |
+| 70–79.99 | B |
+| 60–69.99 | C |
+| 50–59.99 | D |
+| 40–49.99 | E |
+| Below 40 | F |
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- JDK 17 or later
+- MySQL Server 8.0 or later
+- Apache Maven
+- MySQL Workbench (optional)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/CodeAlpha_StudentGradeTracker.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd CodeAlpha_StudentGradeTracker
+```
+
+### 2. Configure the Database
+
+Start MySQL Server and execute the SQL script located at:
+
+```text
+sql/schema.sql
+```
+
+Alternatively, execute:
+
+```sql
+CREATE DATABASE student_grade_tracker;
+```
+
+The schema script creates the required database and tables.
+
+### 3. Configure Database Credentials
+
+The application uses environment variables for database configuration.
+
+**Windows PowerShell:**
 
 ```powershell
 $env:SGT_DB_USER="root"
@@ -73,21 +218,34 @@ $env:SGT_DB_PASSWORD="your_mysql_password"
 $env:SGT_DB_URL="jdbc:mysql://localhost:3306/student_grade_tracker"
 ```
 
-Use your actual MySQL username and password. Do not commit credentials to GitHub.
+Replace the username and password with your actual MySQL credentials.
 
-## Run the application
+Do not hardcode database passwords or commit them to GitHub.
 
-From the project root:
+### 4. Build the Project
 
 ```bash
 mvn clean compile
+```
+
+Maven automatically downloads the MySQL JDBC driver specified in `pom.xml`.
+
+### 5. Run the Application
+
+```bash
 mvn exec:java
 ```
 
-Maven downloads the MySQL JDBC driver automatically.
+---
 
-## Menu
+## Application Menu
 
+```text
+==================================
+       STUDENT GRADE TRACKER
+==================================
+
+--------------- MENU ---------------
 1. Add Student
 2. View All Students
 3. Search Student
@@ -97,24 +255,55 @@ Maven downloads the MySQL JDBC driver automatically.
 7. View Student Grades
 8. Generate Student Report
 9. Exit
+------------------------------------
 
-## Grade scale
+Enter choice:
+```
 
-| Average | Letter grade |
-|---:|:---|
-| 90–100 | A+ |
-| 80–89.99 | A |
-| 70–79.99 | B |
-| 60–69.99 | C |
-| 50–59.99 | D |
-| 40–49.99 | E |
-| Below 40 | F |
+Select an option to perform the corresponding operation.
 
-The average is calculated from the subjects that have grades recorded. It is not weighted by credits.
+---
 
-## Notes and limitations
+## Concepts Implemented
 
-- Each student can have one grade record per subject. Adding the same subject again updates its marks.
-- Deleting a student also deletes that student's grades through the database foreign-key cascade.
-- Email is optional, but if supplied it must be unique.
-- This is an educational console project, not a production student information system.
+This project demonstrates practical implementation of:
+
+- Object-Oriented Programming (OOP)
+- Classes and Objects
+- Encapsulation
+- Constructors and Methods
+- Java Collections
+- JDBC Connectivity
+- SQL Queries and Relational Database Design
+- Prepared Statements
+- Exception Handling
+- Input Validation
+- Modular Programming
+- Maven Dependency Management
+
+---
+
+## Important Notes
+
+- Each student can have one grade entry per subject.
+- Adding marks for an existing subject updates its previous marks.
+- Email addresses must be unique when provided.
+- The average is calculated using recorded subjects without subject-credit weighting.
+- Student records and grades remain stored in MySQL between application sessions.
+
+## Author
+
+**Parthsarthi Sharma**
+
+- GitHub: [devparthsarthi](https://github.com/devparthsarthi)
+- LinkedIn: [Parthsarthi Sharma](https://www.linkedin.com/in/parthsarthi-sharma-0b7552306/)
+
+---
+
+## Acknowledgement
+
+Developed as part of the **CodeAlpha Java Programming Internship**, with the objective of applying Java programming, object-oriented design, database connectivity, and problem-solving concepts to a practical application.
+
+---
+
+**Student Grade Tracker | Java + MySQL + JDBC**
